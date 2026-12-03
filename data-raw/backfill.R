@@ -11,9 +11,15 @@
 ## them per date and the node page cache shares one copy; gzip would put
 ## decompression in the inner loop.
 
-## arrow must initialize before anything loads GDAL's own libarrow,
-## or arrow's filesystem registration fails with
-## "register factory for scheme 'file'" (seen 2026-10-27 pulse check)
+## Two Arrow C++ libraries load in this process: R arrow's own and the
+## system libarrow that GDAL links (through vapour). With both loaded,
+## arrow's dataset functions (open_dataset) fail with "register factory
+## for scheme 'file'" whichever loads first; read_parquet and
+## write_parquet of single files work. Container
+## gdal-r-python-extras_2026-10-25: R arrow 25.0.1, GDAL 3.13.3 with
+## libarrow 26 (tested 2026-12-03). The pulse check at the end uses
+## open_dataset and fails for this reason; the site export
+## (data-raw/export_site.R, which loads no GDAL) reads the sums each day.
 library(arrow)
 library(trend.sst)
 
@@ -78,7 +84,8 @@ if (length(todo) > 0 && n_workers > 1) {
   }
 }
 
-## no collation: the parquet dataset IS the product. Pulse check:
+## no collation: the parquet dataset IS the product. Pulse check (fails
+## while GDAL's libarrow is loaded: see the note at the top):
 p <- try({
   s <- series_stats(out_path)
   message(sprintf("[%s] %i dates in sums; global mean %.2f .. %.2f",
