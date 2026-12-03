@@ -2,7 +2,7 @@
 ## Daily refresh of trend.sst: the sitrep "update" steps in one allocation.
 ## Run by scrontab (see scrontab.txt at the repo root), or by hand from
 ## the repo root:
-##   sbatch --cpus-per-task=16 --mem=96G --time=03:00:00 data-raw/daily.sh
+##   sbatch --cpus-per-task=8 --mem=48G --time=03:00:00 data-raw/daily.sh
 ## Steps, in order:
 ##   1. drop the newest 10 GHRSST sums (MUR provisional tail, recomputed)
 ##   2. GHRSST backfill + publish
@@ -14,6 +14,8 @@
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 ## the step scripts cd to SLURM_SUBMIT_DIR; pin it to the repo root
 export SLURM_SUBMIT_DIR="$PWD"
+## workers: SST_WORKERS, else sbatch's SLURM_CPUS_PER_TASK, else 8 (a
+## scrontab job has no SLURM_CPUS_PER_TASK; scrontab.txt asks for 8 CPUs)
 export SST_WORKERS=${SST_WORKERS:-${SLURM_CPUS_PER_TASK:-8}}
 echo "trend.sst daily: $(date -u +%FT%TZ) in $PWD, $SST_WORKERS workers"
 
