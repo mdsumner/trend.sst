@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-17T21:58:37Z",
+  "generated": "2026-12-18T21:50:02Z",
   "sources": {
     "oisst": {
       "first": "1981-09-01",
-      "last": "2026-12-16",
-      "n": 16543,
+      "last": "2026-12-17",
+      "n": 16544,
       "gaps": [],
       "provisional_days": 14
     },
     "ghrsst": {
       "first": "2002-06-01",
-      "last": "2026-12-15",
-      "n": 8964,
+      "last": "2026-12-16",
+      "n": 8965,
       "gaps": [],
       "provisional_days": 10
     }
